@@ -152,6 +152,18 @@ Function::Function(Fct f, double r1, double r2, Point xy, int count, double xsca
 	}
 }
 
+Function::Function(Fct2 f, int n, double r1, double r2, Point xy, int count, double xscale, double yscale)
+{
+	if (r2-r1<=0) error("bad graphing range");
+	if (count<=0) error("non-positive graphing count");
+	double dist = (r2-r1)/count;
+	double r = r1;
+	for (int i = 0; i<count; ++i) {
+		add(Point(xy.x+int(r*xscale),xy.y-int(f(r,n)*yscale)));
+		r += dist;
+	}
+}
+
 void Rectangle::draw_lines() const
 {
 	if (fill_color().visibility()) {	// fill

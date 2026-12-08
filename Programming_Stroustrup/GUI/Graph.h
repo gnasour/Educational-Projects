@@ -4,6 +4,7 @@
 
 #include "Point.h"
 #include <FL/fl_draw.H>
+#include <FL/Fl_JPEG_Image.H>
 #include <vector>
 //#include<string>
 //#include<cmath>
@@ -112,6 +113,7 @@ public:
 };
 
 typedef double Fct(double);
+typedef double Fct2(double, int);
 
 class Shape  {	// deals with color and style, and holds sequence of lines
 protected:
@@ -156,7 +158,7 @@ public:
 	Shape& operator=(const Shape&) = delete;
 private:
 	vector<Point> points;	// not used by all shapes
-	Color lcolor {fl_color()};
+	Color lcolor {(int)fl_color()};
 	Line_style ls {0};
 	Color fcolor {Color::invisible};
 
@@ -167,6 +169,7 @@ private:
 struct Function : Shape {
 	// the function parameters are not stored
 	Function(Fct f, double r1, double r2, Point orig, int count = 100, double xscale = 25, double yscale = 25);
+	Function(Fct2 f, int n, double r1, double r2, Point orig, int count = 100, double xscale = 25, double yscale = 25);
 	//Function(Point orig, Fct f, double r1, double r2, int count, double xscale = 1, double yscale = 1);	
 };
 
